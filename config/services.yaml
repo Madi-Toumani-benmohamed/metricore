@@ -1,0 +1,71 @@
+# Service catalog
+
+version: 1
+
+services:
+  - id: gitlab
+    name: "GitLab"
+    description: "Gestion du code source et CI/CD"
+
+    metrics:
+      - id: http_requests
+        name: "Requêtes HTTP"
+        category: functional
+        type: counter
+        unit: requests
+        aggregation: sum
+        description: "Nombre de requêtes HTTP observées"
+
+      - id: cpu_usage
+        name: "Utilisation CPU"
+        category: technical
+        type: gauge
+        unit: cores
+        aggregation: average
+        description: "Consommation moyenne de CPU"
+
+      - id: memory_usage
+        name: "Utilisation mémoire"
+        category: technical
+        type: gauge
+        unit: bytes
+        aggregation: maximum
+        description: "Pic de mémoire utilisée"
+
+  - id: nexus
+    name: "Nexus Repository"
+    description: "Gestion des artefacts"
+
+    metrics:
+      - id: http_requests
+        name: "Requêtes HTTP"
+        category: functional
+        type: counter
+        unit: requests
+        aggregation: sum
+
+      - id: storage_usage
+        name: "Stockage utilisé"
+        category: technical
+        type: gauge
+        unit: bytes
+        aggregation: last
+
+  - id: harbor
+    name: "Harbor"
+    description: "Registre d'images de conteneurs"
+
+    metrics:
+      - id: http_requests
+        name: "Requêtes HTTP"
+        category: functional
+        type: counter
+        unit: requests
+        aggregation: sum
+
+      - id: storage_usage
+        name: "Stockage utilisé"
+        category: technical
+        type: gauge
+        unit: bytes
+        aggregation: last

@@ -1,0 +1,42 @@
+version: 1
+
+report:
+  title: "Service Consumption Report"
+  language: "fr"
+  format: "A4"
+  default_period: "previous_calendar_month"
+
+  classification:
+    enabled: true
+
+    levels:
+      - id: unused
+        label: "Non utilisé"
+        min: 0
+        max: 0
+
+      - id: low
+        label: "Faible utilisation"
+        min: 1
+        max: 100
+
+      - id: regular
+        label: "Utilisation régulière"
+        min: 101
+        max: 1000
+
+      - id: high
+        label: "Forte utilisation"
+        min: 1001
+        max: null
+
+  storage:
+    enabled: true
+    provider: "s3"
+    bucket: "${S3_BUCKET}"
+    prefix: "reports"
+    retention_months: 6
+
+  output:
+    directory: "output/reports"
+    filename: "{program_id}_{period_start}_{period_end}.pdf"

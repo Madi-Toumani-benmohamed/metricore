@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "name": "sample-consumption",
+    "description": "Jeu de données fictif pour la V1",
+    "generated_at": "2026-12-14T10:00:00Z",
+    "period": {
+      "start": "2026-11-01T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z"
+    }
+  },
+  "observations": [
+    {
+      "workspace_id": "workspace-a",
+      "tenant_id": "tenant-a",
+      "service_id": "gitlab",
+      "metric_id": "http_requests",
+      "window": {
+        "start": "2026-11-01T00:00:00Z",
+        "end": "2026-11-02T00:00:00Z"
+      },
+      "value": 1250,
+      "unit": "requests",
+      "status": "available"
+    },
+    {
+      "workspace_id": "workspace-a",
+      "tenant_id": "tenant-a",
+      "service_id": "gitlab",
+      "metric_id": "cpu_usage",
+      "window": {
+        "start": "2026-11-01T00:00:00Z",
+        "end": "2026-11-02T00:00:00Z"
+      },
+      "value": 0.45,
+      "unit": "cores",
+      "status": "available"
+    },
+    {
+      "workspace_id": "workspace-a",
+      "tenant_id": "tenant-a",
+      "service_id": "nexus",
+      "metric_id": "http_requests",
+      "window": {
+        "start": "2026-11-01T00:00:00Z",
+        "end": "2026-11-02T00:00:00Z"
+      },
+      "value": 0,
+      "unit": "requests",
+      "status": "available"
+    },
+    {
+      "workspace_id": "workspace-a",
+      "tenant_id": "tenant-a",
+      "service_id": "harbor",
+      "metric_id": "http_requests",
+      "window": {
+        "start": "2026-11-01T00:00:00Z",
+        "end": "2026-11-02T00:00:00Z"
+      },
+      "value": null,
+      "unit": "requests",
+      "status": "missing"
+    }
+  ]
+}

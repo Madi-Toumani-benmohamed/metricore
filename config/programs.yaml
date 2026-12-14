@@ -1,0 +1,35 @@
+# Program registry
+
+version: 1
+
+programs:
+  - id: programme-alpha
+    name: "Programme Alpha"
+    description: "Programme de démonstration"
+
+    tenants:
+      - id: tenant-a
+        name: "Tenant A"
+        workspaces:
+          - id: workspace-a
+            name: "Workspace A"
+
+          - id: workspace-b
+            name: "Workspace B"
+
+      - id: tenant-b
+        name: "Tenant B"
+        workspaces:
+          - id: workspace-c
+            name: "Workspace C"
+
+  - id: programme-beta
+    name: "Programme Beta"
+    description: "Second programme de démonstration"
+
+    tenants:
+      - id: tenant-c
+        name: "Tenant C"
+        workspaces:
+          - id: workspace-d
+            name: "Workspace D"
