@@ -1,0 +1,12 @@
+{
+  "baseName": "ssh-host",
+  "host": "dev",
+  "sshUser": "benmo",
+  "sshPort": 22,
+  "projectRoot": "/home/benmo/metricore",
+  "repoUrl": "https://github.com/Madi-Toumani-benmohamed/metricore.git",
+  "repoRef": "main",
+  "agentCLI": "opencode",
+  "persistentHost": true,
+  "notes": "Persistent SSH host - no snapshot workflow. Agent auth (opencode login --device-auth) must be configured on the host manually."
+}

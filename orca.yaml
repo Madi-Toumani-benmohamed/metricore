@@ -1,0 +1,42 @@
+# Orca per-workspace environment configuration
+# This file defines environment recipes for creating disposable or persistent workspaces.
+
+environmentRecipes:
+  - id: ssh-host
+    name: SSH Host (dev)
+    description: Persistent SSH host for per-workspace environments
+    create: .\scripts\orca-vm\ssh-create.cmd
+    destroy: none
+    # No suspend/resume for persistent host - Orca manages its own SSH relay
+    timeoutSeconds:
+      create: 120
+    passEnv: []
+
+# Default recipe for new worktrees
+defaultRecipe: ssh-host
+
+# Project setup script (runs inside the environment after checkout)
+scripts:
+  setup: |
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "Setting up metricore environment..."
+    cd "$PROJECT_ROOT"
+    # Install Python dependencies using uv
+    if command -v uv >/dev/null 2>&1; then
+      uv sync --frozen
+    else
+      echo "uv not found, installing..."
+      curl -LsSf https://astral.sh/uv/install.sh | sh
+      export PATH="$HOME/.local/bin:$PATH"
+      uv sync --frozen
+    fi
+    # Verify opencode is available
+    if command -v opencode >/dev/null 2>&1; then
+      echo "opencode found: $(opencode --version)"
+    else
+      echo "WARNING: opencode not found on PATH"
+    fi
+    # Run quick validation
+    python -c "import reporting; print('Import OK')"
+    echo "Setup complete."
